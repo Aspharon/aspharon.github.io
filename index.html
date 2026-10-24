@@ -1,85 +1,26 @@
-<!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Pigeon Watching</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body style="background-color:#000000;">
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
-      <div id="unity-mobile-warning">
-        WebGL builds are not supported on mobile devices.
-      </div>
-      <div id="unity-footer">
-        <div id="unity-fullscreen-button"></div>
-      </div>
-    </div>
-    <script>
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Build.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/Build.data",
-        frameworkUrl: buildUrl + "/Build.framework.js",
-        codeUrl: buildUrl + "/Build.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "UrbanParadiseBirdsv2",
-        productVersion: "1.0",
-      };
-
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      var mobileWarning = document.querySelector("#unity-mobile-warning");
-
-      // By default Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        container.className = "unity-mobile";
-        // Avoid draining fillrate performance on mobile devices,
-        // and default/override low DPI mode on mobile browsers.
-        config.devicePixelRatio = 1;
-        mobileWarning.style.display = "block";
-        setTimeout(() => {
-          mobileWarning.style.display = "none";
-        }, 5000);
-      } else {
-        canvas.style.width = "950px";
-        canvas.style.height = "600px";
-      }
-      loadingBar.style.display = "block";
-
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-        }).then((unityInstance) => {
-          loadingBar.style.display = "none";
-          fullscreenButton.onclick = () => {
-            unityInstance.SetFullscreen(1);
-          };
-        }).catch((message) => {
-          alert(message);
-        });
-      };
-      document.body.appendChild(script);
-    </script>
-  </body>
-</html>
+<h3>Welcome to the fastest loading website in the webring.</h3>
+<p>Hi, I'm Aspharon, developer by day, tired by night. He/they bat person from the Netherlands that likes Pokémon Platinum, bookbinding, and playing TTRPGs.</p>
+<h4>My stuff:</h4>
+<ul>
+  <li>Play <a href="https://aspharon.itch.io/like-clockwork">Like Clockwork</a>, my small fantasy text adventure. Also on <a href="https://play.google.com/store/apps/details?id=me.asph.likeclockwork">Android</a>.</li>
+  <li>Check out my art on <a href="https://artfight.net/~Asph">Art Fight</a></li>
+  <li>Hmmm</li>
+  <li>I was sure I had more but I'll add more in the future when I think of it</li>
+</ul>
+<h4>My socials:</h4>
+<ul>
+  <li><a href="https://bsky.app/profile/asph.me">Bluesky</a>, where I'm most active</li>
+  <li><a href="https://aspharon.tumblr.com/">Tumblr</a>, if you're cool</li>
+  <li><a href="https://ko-fi.com/aspharon">Ko-fi</a>, where you can give me money</li>
+  <li><a href="https://aspharon.itch.io/">Itch.io</a>, for my other games</li>
+  <li><a href="https://github.com/Aspharon">Github</a>, to judge my code</li>
+  <li><a href="https://www.youtube.com/aspharon">Youtube</a>, for my decade-old videos</li>
+  <li><a href="https://x.com/aspharon">Twitter</a>, where my old account gathers dust</li>
+  <li><a href="https://www.twitch.tv/aspharon">Twitch</a>, which I only use to watch things so that link is useless</li>
+  <li>You can also find me on Discord as @aspharon</li>
+</ul>
+<h4>UUCS webring:</h4>
+<ul>
+  <li><a href="https://asph.me">Previous</a></li>
+  <li><a href="https://asph.me">Next</a></li>
+</ul>
